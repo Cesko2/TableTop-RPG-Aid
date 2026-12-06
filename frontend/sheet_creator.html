@@ -10,10 +10,21 @@
   </head>
 
   <body>
-    <header>
-      Sheet Editor
-      <a href="index.html">Sign Out</a>
-    </header>
+
+<header class="creator-header">
+    <div class="creator-title">
+        <span class="floating-star">✦</span>
+        <span>Adventurer's Workshop</span>
+    </div>
+    <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<div class="creator-intro">
+    <div class="floating-star">✦</div>
+    <h1>Create Your Adventurer</h1>
+    <p>Every great adventure begins with a character.</p>
+    <div class="intro-decoration">✦ ❖ ✦</div>
+</div>
 
     <button type="button" class="save" id="save">Save Sheet</button>
 
@@ -34,54 +45,100 @@
     </div>
 
     <form id="DnD_sheet" class="sheet">
-      <div class="dashboard-content d1">
-        <div class="stat_box">
-         <div>
-            <input type="text" name="STR">
-            <label for="STR">STR</label>
-         </div>
-         <div>
-            <input type="text" name="DEX">
-            <label for="DEX">DEX</label>
-         </div>
-         <div>
-            <input type="text" name="CON">
-            <label for="CON">CON</label>
-         </div>
-         <div>
-            <input type="text" name="INT">
-            <label for="INT">INT</label>
-         </div>
-         <div>
-            <input type="text" name="WIS">
-            <label for="WIS">WIS</label>
-         </div>
-         <div>
-            <input type="text" name="CHA">
-            <label for="CHA">CHA</label>
-         </div>
-         <div class="stat_box non_core">
-            <input type="text" name="base_hp">
-            <label for="base_hp">Base HP</label>
-         </div>
-         <div class="stat_box non_core">
-            <input type="text" name="real_hp" disabled>
-            <label for="real_hp">Total HP</label>
-         </div>
-         <div class="stat_box non_core">
-            <input type="text" name="AC" disabled>
-            <label for="AC">AC</label>
-         </div>
-         <div class="stat_box non_core">
-            <input type="text" name="INI" disabled>
-            <label for="INI">Initiative</label>
-         </div>
+
+<div class="dashboard-content d1">
+
+    <div class="abilities-heading">
+        <h2>Character Abilities</h2>
+        <p>The strengths that shape your adventurer</p>
+    </div>
+
+    <div class="stat_box">
+
+        <div class="ability-card">
+            <span class="ability-symbol">⚔</span>
+            <label for="ability-STR">Strength</label>
+            <input type="text" id="ability-STR" name="STR"
+                   inputmode="numeric" maxlength="2">
+            <div class="ability-modifier" data-for="STR">—</div>
+            <span class="ability-abbr">STR</span>
         </div>
+
+        <div class="ability-card">
+            <span class="ability-symbol">✦</span>
+            <label for="ability-DEX">Dexterity</label>
+            <input type="text" id="ability-DEX" name="DEX"
+                   inputmode="numeric" maxlength="2">
+            <div class="ability-modifier" data-for="DEX">—</div>
+            <span class="ability-abbr">DEX</span>
+        </div>
+
+        <div class="ability-card">
+            <span class="ability-symbol">◆</span>
+            <label for="ability-CON">Constitution</label>
+            <input type="text" id="ability-CON" name="CON"
+                   inputmode="numeric" maxlength="2">
+            <div class="ability-modifier" data-for="CON">—</div>
+            <span class="ability-abbr">CON</span>
+        </div>
+
+        <div class="ability-card">
+            <span class="ability-symbol">✧</span>
+            <label for="ability-INT">Intelligence</label>
+            <input type="text" id="ability-INT" name="INT"
+                   inputmode="numeric" maxlength="2">
+            <div class="ability-modifier" data-for="INT">—</div>
+            <span class="ability-abbr">INT</span>
+        </div>
+
+        <div class="ability-card">
+            <span class="ability-symbol">◉</span>
+            <label for="ability-WIS">Wisdom</label>
+            <input type="text" id="ability-WIS" name="WIS"
+                   inputmode="numeric" maxlength="2">
+            <div class="ability-modifier" data-for="WIS">—</div>
+            <span class="ability-abbr">WIS</span>
+        </div>
+
+        <div class="ability-card">
+            <span class="ability-symbol">❖</span>
+            <label for="ability-CHA">Charisma</label>
+            <input type="text" id="ability-CHA" name="CHA"
+                   inputmode="numeric" maxlength="2">
+            <div class="ability-modifier" data-for="CHA">—</div>
+            <span class="ability-abbr">CHA</span>
+        </div>
+
+        <div class="stat_box non_core">
+            <input type="text" name="base_hp">
+            <label>Base HP</label>
+        </div>
+
+        <div class="stat_box non_core">
+            <input type="text" name="real_hp" disabled>
+            <label>Total HP</label>
+        </div>
+
+        <div class="stat_box non_core">
+            <input type="text" name="AC" disabled>
+            <label>AC</label>
+        </div>
+
+        <div class="stat_box non_core">
+            <input type="text" name="INI" disabled>
+            <label>Initiative</label>
+        </div>
+
+    </div>
+  </div>
       </div>
 
-      <div class="dashboard-content d2">
-        Skills:
-        <div id="skills_list" class="skills_list">
+<div class="dashboard-content d2">
+    <div class="skills-heading">
+        <h2>✦ Adventurer Skills</h2>
+        <p>Discover the abilities that define your character.</p>
+    </div>
+    <div id="skills_list" class="skills_list">
           <div>
             <button name="Acrobatics" class="skill" data-stage="0"></button>
             <label for="Acrobatics">Acrobatics</label>
@@ -155,8 +212,9 @@
             <label for="Survival">Survival</label>
           </div>
         </div>
-      </div>
-    </form>
+</div>
+    </div>
+  </form>
 
 
     <script src="js/sheet_creator.js"></script>
