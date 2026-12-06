@@ -19,7 +19,11 @@ skills_list = document.getElementById("skills_list");
 skills = skills_list.querySelectorAll("button.skill");
 skills.forEach(create_skill);
 
-console.log("Connected to script file");
+const tabs = [
+  { label: "Inventory", type: "item" },
+  { label: "Feats", type: "feat" },
+  { label: "Spells", type: "spell"}
+];
 
 function hide_sheet() {
   dnd_sheet.style.display = "none";
@@ -173,5 +177,44 @@ function populateSheet(sheet) {
   }
   set_sheet();
 }
+
+document.querySelectorAll(".tab_button").forEach(button => {
+  button.addEventListener("click", async (e) => {
+    
+    e.preventDefault();
+    const type = button.dataset.type;
+
+    const response = await fetch(`/entries/${type}`);
+    const entries = await response.json();
+    
+    renderEntries(entries);
+  });
+});
+
+function renderEntries(entries) {
+  const content = document.getElementById("tab_content");
+
+  content.innerHTML = "";
+
+  entries.forEach(entry => {
+    content.insertAdjacentHTML("beforeend", `
+      <div class="entry_card" data-id="${entry.entry_id}">
+        ${entry.name}
+      </div>
+    `);
+  });
+}
+
+document.addEventListener("click", async(e) => {
+  if (!e.target.classList.contains("entry_card")) return;
+
+  e.preventDefault();
+
+  const id = e.target.dataset.id;
+  const response = await fetch(`/entry/${id}`);
+  const data = await response.json();
+
+  // displayEntry(data);
+});
 
 window.onload = set_sheet;

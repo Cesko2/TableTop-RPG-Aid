@@ -66,6 +66,27 @@ def create_debug_user():
     finally:
         connection.close()
 
-build_user_table()
-build_sheet_table()
-create_debug_user()
+def create_entries_table():
+    connection = get_database_connection()
+    try:
+        cursor = connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS entries (
+                entry_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                type TEXT NOT NULL,
+                action_cost INTEGER,
+                name TEXT NOT NULL,
+                description TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(user_id)
+            );
+            """
+        )
+    finally:
+        connection.close()
+
+# Original debug lines for creating the database, no longer needed
+# build_user_table()
+# build_sheet_table()
+# create_debug_user()
+create_entries_table()

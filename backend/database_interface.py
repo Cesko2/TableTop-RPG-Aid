@@ -112,3 +112,26 @@ def get_sheet_from_database(user_id, sheet_id):
         return cursor.fetchone()
     finally:
         connection.close()
+
+def get_entries(entry_type, user_id):
+    connection = get_database_connection()
+    connection.row_factory = sqlite3.Row
+
+    try:
+        cursor = connection.execute(
+            """
+            SELECT entry_id, name
+            FROM entries
+            WHERE user_id = ?
+            AND type = ?
+            ORDER BY name
+            """,
+            (user_id, entry_type)
+        ).fetchall()
+
+        if not cursor:
+            return None
+
+        return jsonify([dict(row) for row in cursor])
+    finally:
+        connection.close()

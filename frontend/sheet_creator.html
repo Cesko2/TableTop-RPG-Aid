@@ -15,7 +15,7 @@
       <a href="index.html">Sign Out</a>
     </header>
 
-    <button type="button" class="save" id="save">Save Sheet</button>
+    <button type="button" class="save_button" id="save">Save Sheet</button>
 
     <div class="dashboard-content">
       <form class="sheet_header" id="required">
@@ -34,128 +34,236 @@
     </div>
 
     <form id="DnD_sheet" class="sheet">
-      <div class="dashboard-content d1">
-        <div class="stat_box">
-         <div>
-            <input type="text" name="STR">
-            <label for="STR">STR</label>
-         </div>
-         <div>
-            <input type="text" name="DEX">
-            <label for="DEX">DEX</label>
-         </div>
-         <div>
-            <input type="text" name="CON">
-            <label for="CON">CON</label>
-         </div>
-         <div>
-            <input type="text" name="INT">
-            <label for="INT">INT</label>
-         </div>
-         <div>
-            <input type="text" name="WIS">
-            <label for="WIS">WIS</label>
-         </div>
-         <div>
-            <input type="text" name="CHA">
-            <label for="CHA">CHA</label>
-         </div>
-         <div class="stat_box non_core">
-            <input type="text" name="base_hp">
-            <label for="base_hp">Base HP</label>
-         </div>
-         <div class="stat_box non_core">
-            <input type="text" name="real_hp" disabled>
-            <label for="real_hp">Total HP</label>
-         </div>
-         <div class="stat_box non_core">
-            <input type="text" name="AC" disabled>
-            <label for="AC">AC</label>
-         </div>
-         <div class="stat_box non_core">
-            <input type="text" name="INI" disabled>
-            <label for="INI">Initiative</label>
-         </div>
+      <div class="section">
+        <div>
+          <input type="text" name="class">
+          <input type="text" name="level">
+        </div>
+      </div>
+        <div class="section">
+          <div class="stat_box">
+            <div>
+              <input type="text" name="STR">
+              <label for="STR">STR</label>
+            </div>
+            <div>
+              <input type="text" name="DEX">
+              <label for="DEX">DEX</label>
+            </div>
+            <div>
+              <input type="text" name="CON">
+              <label for="CON">CON</label>
+            </div>
+            <div>
+              <input type="text" name="INT">
+              <label for="INT">INT</label>
+            </div>
+            <div>
+              <input type="text" name="WIS">
+              <label for="WIS">WIS</label>
+            </div>
+            <div>
+              <input type="text" name="CHA">
+              <label for="CHA">CHA</label>
+            </div>
+          </div>
+        </div>
+        
+      <div class="section">
+        <div>
+          <input type="text" name="base_hp">
+          <label for="base_hp">Base HP</label>
+          <input type="text" name="total_hp" disabled>
+          <label for="total_hp">Total HP</label>
+          <input type="text" name="current_hp">
+          <label for="current_hp">Current HP</label>
+        </div>
+        <div>
+          <input type="text" name="AC" disabled>
+          <label for="AC">AC</label>
+        </div>
+        <div>
+          <input type="text" name="speed" value="ft">
+          <label for="speed">Speed</label>
+        </div>
+        <div>
+          <input type="text" name="initiative">
+          <label for="initiative">Initiative</label>
+        </div>
+        <div>
+          <input type="text" name="proficiency">
+          <label for="proficiency">Proficiency Bonus</label>
         </div>
       </div>
 
-      <div class="dashboard-content d2">
+      <div class="section">
         Skills:
         <div id="skills_list" class="skills_list">
           <div>
             <button name="Acrobatics" class="skill" data-stage="0"></button>
             <label for="Acrobatics">Acrobatics</label>
+            <input type="text" id="acrobatics" value="+0">
           </div>
           <div>
             <button name="Animal Handling" class="skill" data-stage="0"></button>
             <label for="Animal Handling">Animal Handling</label>
+            <input type="text" id="animal_handling" value="+0">
           </div>
           <div>
             <button name="Arcana" class="skill" data-stage="0"></button>
             <label for="Arcana">Arcana</label>
+            <input type="text" id="arcana" value="+0">
           </div>
           <div>
             <button name="Atheltics" class="skill" data-stage="0"></button>
             <label for="Athletics">Athletics</label>
+            <input type="text" id="athletics" value="+0">
           </div>
           <div>
             <button name="Deception" class="skill" data-stage="0"></button>
             <label for="Deception">Deception</label>
+            <input type="text" id="deception" value="+0">
           </div>
           <div>
             <button name="History" class="skill" data-stage="0"></button>
             <label for="History">History</label>
+            <input type="text" id="history" value="+0">
           </div>
           <div>
             <button name="Insight" class="skill" data-stage="0"></button>
             <label for="Insight">Insight</label>
+            <input type="text" id="insight" value="+0">
           </div>
           <div>
             <button name="Intimidation" class="skill" data-stage="0"></button>
             <label for="Intimidation">Intimidation</label>
+            <input type="text" id="intimidation" value="+0">
           </div>
           <div>
             <button name="Investigation" class="skill" data-stage="0"></button>
             <label for="Investigation">Investigation</label>
+            <input type="text" id="investigation" value="+0">
           </div>
           <div>
             <button name="Medicine" class="skill" data-stage="0"></button>
             <label for="Medicine">Medicine</label>
+            <input type="text" id="medicine" value="+0">
           </div>
           <div>
             <button name="Nature" class="skill" data-stage="0"></button>
             <label for="Nature">Nature</label>
+            <input type="text" id="nature" value="+0">
           </div>
           <div>
             <button name="Perception" class="skill" data-stage="0"></button>
             <label for="Perception">Perception</label>
+            <input type="text" id="perception" value="+0">
           </div>
           <div>
             <button name="Performance" class="skill" data-stage="0"></button>
             <label for="Performance">Performance</label>
+            <input type="text" id="performance" value="+0">
           </div>
           <div>
             <button name="Persuasion" class="skill" data-stage="0"></button>
             <label for="Persuasion">Persuasion</label>
+            <input type="text" id="persuasion" value="+0">
           </div>
           <div>
             <button name="Religion" class="skill" data-stage="0"></button>
             <label for="Religion">Religion</label>
+            <input type="text" id="religion" value="+0">
           </div>
           <div>
             <button name="Sleight of Hand" class="skill" data-stage="0"></button>
             <label for="Sleight of Hand">Sleight of Hand</label>
+            <input type="text" id="sleight_of_hand" value="+0">
           </div>
           <div>
             <button name="Stealth" class="skill" data-stage="0"></button>
             <label for="Stealth">Stealth</label>
+            <input type="text" id="stealth" value="+0">
           </div>
           <div>
             <button name="Survival" class="skill" data-stage="0"></button>
             <label for="Survival">Survival</label>
+            <input type="text" id="survival" value="+0">
           </div>
         </div>
       </div>
+
+      <div class="section">
+        <div>
+          <button name="str_save" class="save" data-stage="0"></button>
+          <label for="str_save">STR</label>
+          <input type="text" id="str_save" value="+0">
+        </div>
+        <div>
+          <button name="dex_save" class="save" data-stage="0"></button>
+          <label for="dex_save">DEX</label>
+          <input type="text" id="dex_save" value="+0">
+        </div>
+        <div>
+          <button name="con_save" class="save" data-stage="0"></button>
+          <label for="con_save">CON</label>
+          <input type="text" id="con_save" value="+0">
+        </div>
+        <div>
+          <button name="int_save" class="save" data-stage="0"></button>
+          <label for="int_save">INT</label>
+          <input type="text" id="int_save" value="+0">
+        </div>
+        <div>
+          <button name="wis_save" class="save" data-stage="0"></button>
+          <label for="wis_save">WIS</label>
+          <input type="text" id="wis_save" value="+0">
+        </div>
+        <div>
+          <button name="cha_save" class="save" data-stage="0"></button>
+          <label for="cha_save">CHA</label>
+          <input type="text" id="cha_save" value="+0">
+        </div>
+      </div>
+
+      <div class="section">
+        <div>
+          <label for="resistances">Resistances</label>
+          <input type="text" name="resistances">
+        </div>
+        <div>
+          <label for="weaknesses">Weaknesses</label>
+          <input type="text" name="weaknesses">
+        </div>
+        <div>
+          <label for="conditions">Conditions</label>
+          <input type="text" name="conditions">
+        </div>
+      </div>
+
+      <div class="section">
+        <div>
+          <label for="proficiencies">Proficiencies</label>
+          <input type="text" name="proficiencies">
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="tabs">
+          <button class="tab_button" data-type="item">Inventory</button>
+          <button class="tab_button" data-type="feats">Feats</button>
+          <button class="tab_button" data-type="spell">Spells</button>
+        </div>
+
+        <div id="tab_content"></div>
+      </div>
+
+      <div class="section">
+        <div>
+          <label for="notes">Notes</label>
+          <input type="text" name="notes">
+        </div>
+      </div>
+
     </form>
 
 

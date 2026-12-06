@@ -11,7 +11,7 @@ app.config.update(
     SESSION_COOKIE_SECURE=False,
     SESSION_COOKIE_SAMESITE=None
 )
-CORS(app, origins=["http://localhost:35729"], supports_credentials=True)
+CORS(app, supports_credentials=True)
 
 # Listen for requests from frontend
 @app.route("/login", methods=["POST"])
@@ -101,6 +101,14 @@ def get_sheet_route(sheet_id):
     status = result.pop("status")
 
     return jsonify(result), status
+
+@app.route(`/entries/<entry_type>`)
+def entries_route(entry_type):
+    user_id = session["user_id"]
+
+    entries = get_entries(entry_type, user_id)
+
+    return jsonify(entries)
 
 if __name__ == "__main__":
     app.run(
