@@ -102,13 +102,28 @@ def get_sheet_route(sheet_id):
 
     return jsonify(result), status
 
-@app.route(`/entries/<entry_type>`)
-def entries_route(entry_type):
-    user_id = session["user_id"]
+@app.route("/entries/<entry_type>")
+def entries_type_route(entry_type):
+    user_id = session.get("user_id")
 
-    entries = get_entries(entry_type, user_id)
+    rows = get_entries(entry_type, user_id)
 
-    return jsonify(entries)
+    entries = []
+
+    for row in rows:
+        entries.append({
+            "entry_id": row["entry_id"],
+            "name": row["name"],
+            "user_id": row["user_id"],
+            "description": row["description"],
+            "type": row["type"],
+            "action_cost": row["action_cost"]
+        })
+
+    return jsonify({
+        "success": True,
+        "entries": entries
+    }), 200
 
 if __name__ == "__main__":
     app.run(

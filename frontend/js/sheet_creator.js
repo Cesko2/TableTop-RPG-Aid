@@ -25,6 +25,7 @@ const tabs = [
   { label: "Spells", type: "spell"}
 ];
 
+
 function hide_sheet() {
   dnd_sheet.style.display = "none";
   // cyberpunk_sheet.style.display = "none";
@@ -184,12 +185,43 @@ document.querySelectorAll(".tab_button").forEach(button => {
     e.preventDefault();
     const type = button.dataset.type;
 
-    const response = await fetch(`/entries/${type}`);
-    const entries = await response.json();
+    // Calls backend to retrieve list of all entries for each type
+    const response = await fetch(`http://localhost:5000/entries/${type}`,
+      {
+        method: "GET",
+        credentials: "include"
+      }
+    );
+    const result = await response.json();
     
+    if (!response.ok) {
+      throw new Error(result.message || `HTTP ${response.status}`);
+    }
+    entries = result.entries;
     renderEntries(entries);
   });
 });
+
+async function get_entry_list() {
+  try {
+    const response = await fetch(`http://localhost:5000/entries/%`, 
+      {
+        method: "GET",
+        credentials: "include"
+      }
+    );
+    const result = await response.json()
+
+    if (!response.ok) {
+      throw new Error(result.message || `HTTP ${response.status}`);
+    }
+    return result.entries;
+  }
+  catch (error) {
+    console.error("Failed to get entry list:", error);
+    return None;
+  }
+}
 
 function renderEntries(entries) {
   const content = document.getElementById("tab_content");
@@ -203,6 +235,8 @@ function renderEntries(entries) {
       </div>
     `);
   });
+  content.insertAdjacentHTML("beforeend", `
+    <button class="sideboard_toggle">Add+</button>`);
 }
 
 document.addEventListener("click", async(e) => {
@@ -211,10 +245,52 @@ document.addEventListener("click", async(e) => {
   e.preventDefault();
 
   const id = e.target.dataset.id;
-  const response = await fetch(`/entry/${id}`);
+  const response = await fetch(`http://localhost:5000/entry/${id}`);
   const data = await response.json();
 
   // displayEntry(data);
 });
 
+document.addEventListener("click", async(e) => {
+  if (!e.target.classList.contains("sideboard_toggle")) return;
+  e.preventDefault();
+  sideboard = document.querySelector(".sideboard_right");
+  sideboard.hidden = !sideboard.hidden;
+  
+});
+
+async function build_sideboard(){
+  sideboard = document.querySelector(".sideboard_right");
+  entry_list = await get_entry_list();
+  entry_list.forEach(entry => {
+    sideboard.insertAdjacentHTML("beforeend", `
+      <div class="entry" data-type="${entry.type}">
+        <button class="toggle_description">${entry.name}</button>
+        <div class="description" hidden>${entry.description}</div>
+        <button class="add_to_sheet">Add to sheet</button>
+        <button class="remove_entry">Delete</button>
+      </div>`)
+  });
+
+  sideboard.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (event.target.classList.contains("toggle_description")) {
+      const entry_div = event.target.closest(".entry");
+      const description_div = entry_div.querySelector(".description");
+      description_div.hidden = !description_div.hidden;
+    }
+    if (event.target.classList.contains("remove_entry")) {
+      const entry_div = event.target.closest(".entry");
+      entry_div.remove();
+      // Add line here to remove from database, also maybe an "are you sure" line
+    }
+    if (event.target.classList.contains(".add_to_sheet")) {
+      // Add line here to add to entry_list for being stored in the database later. Force tab_content's list to refresh.
+    }
+  });
+}
+
+window.addEventListener("load", async() => {
+  await build_sideboard();
+});
 window.onload = set_sheet;

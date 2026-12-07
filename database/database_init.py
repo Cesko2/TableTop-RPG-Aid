@@ -85,8 +85,23 @@ def create_entries_table():
     finally:
         connection.close()
 
+def create_debug_entry():
+    connection = get_database_connection()
+    try:
+        cursor = connection.execute(
+            """
+            INSERT INTO entries (user_id, type, action_cost, name, description)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (1, "item", 0, "Debug", "Debug description")
+        )
+        connection.commit()
+    finally:
+        connection.close()
+
 # Original debug lines for creating the database, no longer needed
 # build_user_table()
 # build_sheet_table()
 # create_debug_user()
-create_entries_table()
+# create_entries_table()
+create_debug_entry()
