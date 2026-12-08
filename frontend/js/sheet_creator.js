@@ -7,6 +7,8 @@ if (sheet_id === null) {
 
 console.log("Current sheet ID:", sheet_id);
 let user;
+let sheet_entry_list = [];
+let type;
 
 game_system = document.getElementById("sheet_type");
 dnd_sheet = document.getElementById("DnD_sheet");
@@ -82,7 +84,8 @@ async function save_sheet() {
     name: sheet_name,
     type: sheet_type,
     basic_stats: data,
-    skill_stats: profData
+    skill_stats: profData,
+    entry_data: sheet_entry_list
   };
 
   const response = await fetch("http://localhost:5000/save_sheet", {
@@ -153,6 +156,7 @@ function populateSheet(sheet) {
   const savedData = sheet.data;
   const textInputs = savedData.basic_stats || {};
   const buttonStates = savedData.skill_stats || {};
+  sheet_entry_list = savedData.entry_data || [];
 
   document.getElementById("name").value = savedData.name;
   document.getElementById("sheet_type").value = savedData.type;
@@ -183,7 +187,7 @@ document.querySelectorAll(".tab_button").forEach(button => {
   button.addEventListener("click", async (e) => {
     
     e.preventDefault();
-    const type = button.dataset.type;
+    type = button.dataset.type;
 
     // Calls backend to retrieve list of all entries for each type
     const response = await fetch(`http://localhost:5000/entries/${type}`,
@@ -201,6 +205,27 @@ document.querySelectorAll(".tab_button").forEach(button => {
     renderEntries(entries);
   });
 });
+
+async function refresh_entries() {
+  try {
+    const response = await fetch(`http://localhost:5000/entries/${type}`,
+      {
+        method: "GET",
+        credentials: "include"
+      }
+    );
+    const result = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(result.message || `HTTP ${response.status}`);
+    }
+    entries = result.entries;
+    renderEntries(entries);
+  }
+  catch (error) {
+    console.error("Failed to refresh entries:", error);
+  }
+}
 
 async function get_entry_list() {
   try {
@@ -229,15 +254,29 @@ function renderEntries(entries) {
   content.innerHTML = "";
 
   entries.forEach(entry => {
-    content.insertAdjacentHTML("beforeend", `
-      <div class="entry_card" data-id="${entry.entry_id}">
-        ${entry.name}
-      </div>
-    `);
+    if (sheet_entry_list.includes(`${entry.entry_id}`)) {
+      content.insertAdjacentHTML("beforeend", `
+       <div class="entry_card" data-id="${entry.entry_id}">
+         ${entry.name}
+        <button class="remove_from_sheet">X</button>
+       </div>
+      `);
+    }
   });
   content.insertAdjacentHTML("beforeend", `
     <button class="sideboard_toggle">Add+</button>`);
 }
+
+document.addEventListener("click", async(e) => {
+  e.preventDefault();
+  if (e.target.classList.contains("remove_from_sheet")) {
+    const entry_div = event.target.closest(".entry_card");
+    const entry_id = entry_div.dataset.id;
+    entry_div.remove();
+    sheet_entry_list = sheet_entry_list.filter(id => id != entry_id);
+    refresh_entries();
+  }
+});
 
 document.addEventListener("click", async(e) => {
   if (!e.target.classList.contains("entry_card")) return;
@@ -261,10 +300,22 @@ document.addEventListener("click", async(e) => {
 
 async function build_sideboard(){
   sideboard = document.querySelector(".sideboard_right");
+  sideboard.innerHTML = `
+        <button class="create_new_entry">New+</button>
+        <div class="entry_container"></div>
+        `;
+  
+
+  document.addEventListener("click", async(e) => {
+    if (e.target.classList.contains("create_new_entry")) {
+      document.querySelector(".entry_model").style.display = "block";
+    }
+  });
+
   entry_list = await get_entry_list();
   entry_list.forEach(entry => {
     sideboard.insertAdjacentHTML("beforeend", `
-      <div class="entry" data-type="${entry.type}">
+      <div class="entry" data-type="${entry.type}" data-id="${entry.entry_id}">
         <button class="toggle_description">${entry.name}</button>
         <div class="description" hidden>${entry.description}</div>
         <button class="add_to_sheet">Add to sheet</button>
@@ -272,23 +323,65 @@ async function build_sideboard(){
       </div>`)
   });
 
-  sideboard.addEventListener("click", (event) => {
+  sideboard.addEventListener("click", async (event) => {
     event.preventDefault();
     if (event.target.classList.contains("toggle_description")) {
       const entry_div = event.target.closest(".entry");
       const description_div = entry_div.querySelector(".description");
       description_div.hidden = !description_div.hidden;
     }
-    if (event.target.classList.contains("remove_entry")) {
+    else if (event.target.classList.contains("remove_entry")) {
       const entry_div = event.target.closest(".entry");
+      const entry_id = entry_div.dataset.id;
       entry_div.remove();
-      // Add line here to remove from database, also maybe an "are you sure" line
+      await fetch(`http://localhost:5000/entries/remove/${entry_id}`,
+        {
+          method: "DELETE",
+          credentials: "include"
+        });
+      sheet_entry_list = sheet_entry_list.filter(id => id != entry_id);
+      refresh_entries();
     }
-    if (event.target.classList.contains(".add_to_sheet")) {
-      // Add line here to add to entry_list for being stored in the database later. Force tab_content's list to refresh.
+    else if (event.target.classList.contains("add_to_sheet")) {
+      const entry_div = event.target.closest(".entry");
+      const entry_id = entry_div.dataset.id;
+      sheet_entry_list.push(entry_id);
+      refresh_entries();
     }
   });
 }
+
+
+document.addEventListener("click", async(e) => {
+  e.preventDefault();
+  if (e.target.classList.contains("cancel_entry")) {
+    document.querySelector(".entry_model").style.display = "none";
+  }
+});
+
+document.addEventListener("click", async(e) => {
+  e.preventDefault();
+  if (e.target.classList.contains("save_entry")) {
+    const packet = {
+      entry_id: "new",
+      name: document.getElementById("entry_name").value,
+      description: document.getElementById("entry_description").value,
+      type: document.getElementById("entry_type").value,
+      action_cost: Number(document.getElementById("action_cost").value)
+    };
+
+    await fetch(`http://localhost:5000/entries/add`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(packet)
+    });
+    document.querySelector(".entry_model").style.display = "none";
+    build_sideboard();
+  }
+})
 
 window.addEventListener("load", async() => {
   await build_sideboard();

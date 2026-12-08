@@ -4,7 +4,6 @@ import json
 def store_sheet(user_id, sheet_data):
     sheet_type = sheet_data["type"]
     sheet_id = sheet_data["sheet_id"]
-    print(sheet_id)
     save_data = json.dumps(sheet_data)
 
     if sheet_id == "new":
@@ -45,3 +44,9 @@ def load_sheet(user_id, sheet_id):
         },
         "status":200
     }
+
+def route_entry(user_id, data):
+    if data["entry_id"] == "new":
+        return add_entry(user_id, data)
+    else:
+        return update_entry(user_id, data["entry_id"], data)

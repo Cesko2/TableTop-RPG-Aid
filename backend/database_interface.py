@@ -135,3 +135,52 @@ def get_entries(entry_type, user_id):
         return cursor.fetchall()
     finally:
         connection.close()
+
+def remove_entry(user_id, entry_id):
+    connection = get_database_connection()
+    try:
+        cursor = connection.execute(
+            """
+            DELETE 
+            FROM entries 
+            WHERE user_id = ? 
+            AND entry_id = ?
+            """,
+            (user_id, entry_id)
+        )
+
+        connection.commit()
+    finally:
+        connection.close()
+
+def add_entry(user_id, data):
+    connection = get_database_connection()
+    try:
+        cursor = connection.execute(
+            """
+            INSERT INTO entries (user_id, type, action_cost, name, description)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (user_id, data["type"], data["action_cost"], data["name"], data["description"])
+        )
+
+        connection.commit()
+    finally:
+        connection.close()
+        
+def update_entry(user_id, entry_id, data):
+    connection = get_database_connection()
+
+    try:
+        cursor = connection.execute(
+            """
+            UPDATE entries
+            SET type = ?, action_cost = ?, name = ?, description = ?
+            WHERE id = ? AND user_id = ?
+            """,
+            (data["type"], data["action_cost"], data["name"], data["description"], entry_id, user_id)
+        )
+
+        connection.commit()
+    finally:
+        connection.close()
