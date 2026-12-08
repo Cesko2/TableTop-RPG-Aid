@@ -1,369 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sheet Editor</title>
-    <link rel="stylesheet" href="css/dashboard.css">
-    <link rel="stylesheet" href="css/sheet_creator.css">
-  </head>
-
-  <body>
-
-<header class="creator-header">
-    <div class="creator-title">
-        <span class="floating-star">✦</span>
-        <span>Adventurer's Workshop</span>
-    </div>
-    <a href="dashboard.html">← Back to Dashboard</a>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sheet Editor</title><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/sheet_creator.css"></head>
+<body>
+<header class="creator-header"><div class="creator-title"><span class="floating-star">✦</span><span>Adventurer's Workshop</span></div>
+<a href="./dashboard.html"
+   class="back-dashboard"
+   onclick="window.location.href='./dashboard.html'; return false;">
+    ← Back to Dashboard
+</a>
 </header>
-
-<div class="creator-intro">
-    <div class="floating-star">✦</div>
-    <h1>Create Your Adventurer</h1>
-    <p>Every great adventure begins with a character.</p>
-    <div class="intro-decoration">✦ ❖ ✦</div>
+<div class="creator-intro"><div class="floating-star">✦</div><h1>Create Your Adventurer</h1><p>Every great adventure begins with a character.</p><div class="intro-decoration">✦ ❖ ✦</div></div>
+<button type="button" class="save_button save" id="save">Save Sheet</button>
+<div class="dashboard-content character-header-panel"><form class="sheet_header" id="required"><div><label for="name">Character Name:</label><input type="text" id="name" name="name" required></div><div><label for="sheet_type">Select game system:</label><select id="sheet_type"><option value="Null" selected></option><option value="DnD">DnD</option></select></div></form></div>
+<form id="DnD_sheet" class="sheet">
+ <div class="dashboard-content character-basic-panel"><div class="character-basic-row"><div><label for="character-class">Class</label><input type="text" name="class" id="character-class" placeholder="e.g. Wizard"></div><div><label for="character-level">Level</label><input type="text" name="level" id="character-level" inputmode="numeric" placeholder="1"></div></div></div>
+ <div class="dashboard-content d1">
+ <div class="abilities-heading"><h2>Character Abilities</h2><p>The strengths that shape your adventurer</p></div>
+ <div class="stat_box abilities-grid"><div class="ability-card"><span class="ability-symbol" aria-hidden="true">⚔</span><label for="ability-STR">Strength</label><input type="text" id="ability-STR" name="STR" inputmode="numeric" maxlength="2"><div class="ability-modifier" data-for="STR">—</div><span class="ability-abbr">STR</span></div>
+<div class="ability-card"><span class="ability-symbol" aria-hidden="true">✦</span><label for="ability-DEX">Dexterity</label><input type="text" id="ability-DEX" name="DEX" inputmode="numeric" maxlength="2"><div class="ability-modifier" data-for="DEX">—</div><span class="ability-abbr">DEX</span></div>
+<div class="ability-card"><span class="ability-symbol" aria-hidden="true">◆</span><label for="ability-CON">Constitution</label><input type="text" id="ability-CON" name="CON" inputmode="numeric" maxlength="2"><div class="ability-modifier" data-for="CON">—</div><span class="ability-abbr">CON</span></div>
+<div class="ability-card"><span class="ability-symbol" aria-hidden="true">✧</span><label for="ability-INT">Intelligence</label><input type="text" id="ability-INT" name="INT" inputmode="numeric" maxlength="2"><div class="ability-modifier" data-for="INT">—</div><span class="ability-abbr">INT</span></div>
+<div class="ability-card"><span class="ability-symbol" aria-hidden="true">◉</span><label for="ability-WIS">Wisdom</label><input type="text" id="ability-WIS" name="WIS" inputmode="numeric" maxlength="2"><div class="ability-modifier" data-for="WIS">—</div><span class="ability-abbr">WIS</span></div>
+<div class="ability-card"><span class="ability-symbol" aria-hidden="true">❖</span><label for="ability-CHA">Charisma</label><input type="text" id="ability-CHA" name="CHA" inputmode="numeric" maxlength="2"><div class="ability-modifier" data-for="CHA">—</div><span class="ability-abbr">CHA</span></div></div>
+ <div class="vitals-grid"><div class="non-core-card"><label for="v-base_hp">Base HP</label><input id="v-base_hp" type="text" name="base_hp" ></div>
+<div class="non-core-card"><label for="v-total_hp">Total HP</label><input id="v-total_hp" type="text" name="total_hp" disabled></div>
+<div class="non-core-card"><label for="v-current_hp">Current HP</label><input id="v-current_hp" type="text" name="current_hp" ></div>
+<div class="non-core-card"><label for="v-AC">AC</label><input id="v-AC" type="text" name="AC" disabled></div>
+<div class="non-core-card"><label for="v-speed">Speed</label><input id="v-speed" type="text" name="speed" value="ft"></div>
+<div class="non-core-card"><label for="v-initiative">Initiative</label><input id="v-initiative" type="text" name="initiative" ></div>
+<div class="non-core-card"><label for="v-proficiency">Proficiency Bonus</label><input id="v-proficiency" type="text" name="proficiency" ></div></div>
+ </div>
+ <div class="dashboard-content d2"><div class="skills-heading"><h2>✦ Adventurer Skills</h2><p>Discover the abilities that define your character.</p></div><div class="skills_list" id="skills_list">
+<div>
+<button class="skill" data-stage="0" name="Acrobatics" type="button"></button>
+<label for="Acrobatics">Acrobatics</label>
+<input id="acrobatics" type="text" value="+0"/>
 </div>
-
-    <button type="button" class="save_button" id="save">Save Sheet</button>
-
-    <div class="dashboard-content">
-      <form class="sheet_header" id="required">
-        <div>
-          <label for="name">Character Name:</label>
-          <input type="text" name="name" id="name" style="background: #d4b18e; border: 2px inset #302923; font-size: 16px;" required>
-        </div>
-        <div>
-          <label for="sheet_type">Select game system:</label>
-          <select id="sheet_type" style="background: #d4b18e; border: 2px inset #302923;">
-           <option value="Null" selected></option>
-           <option value="DnD">DnD</option>
-          </select>
-        </div>
-      </form>
-    </div>
-
-    <form id="DnD_sheet" class="sheet">
-      <div class="section">
-        <div>
-          <input type="text" name="class">
-          <input type="text" name="level">
-        </div>
-      </div>
-        <div class="section">
-          <div class="stat_box">
-            <div>
-              <input type="text" name="STR">
-              <label for="STR">STR</label>
-            </div>
-            <div>
-              <input type="text" name="DEX">
-              <label for="DEX">DEX</label>
-            </div>
-            <div>
-              <input type="text" name="CON">
-              <label for="CON">CON</label>
-            </div>
-            <div>
-              <input type="text" name="INT">
-              <label for="INT">INT</label>
-            </div>
-            <div>
-              <input type="text" name="WIS">
-              <label for="WIS">WIS</label>
-            </div>
-            <div>
-              <input type="text" name="CHA">
-              <label for="CHA">CHA</label>
-            </div>
-          </div>
-        </div>
-        
-      <div class="section">
-        <div>
-          <input type="text" name="base_hp">
-          <label for="base_hp">Base HP</label>
-          <input type="text" name="total_hp" disabled>
-          <label for="total_hp">Total HP</label>
-          <input type="text" name="current_hp">
-          <label for="current_hp">Current HP</label>
-        </div>
-        <div>
-          <input type="text" name="AC" disabled>
-          <label for="AC">AC</label>
-        </div>
-        <div>
-          <input type="text" name="speed" value="ft">
-          <label for="speed">Speed</label>
-        </div>
-        <div>
-          <input type="text" name="initiative">
-          <label for="initiative">Initiative</label>
-        </div>
-        <div>
-          <input type="text" name="proficiency">
-          <label for="proficiency">Proficiency Bonus</label>
-        </div>
-
-        <div class="ability-card">
-            <span class="ability-symbol">✦</span>
-            <label for="ability-DEX">Dexterity</label>
-            <input type="text" id="ability-DEX" name="DEX"
-                   inputmode="numeric" maxlength="2">
-            <div class="ability-modifier" data-for="DEX">—</div>
-            <span class="ability-abbr">DEX</span>
-        </div>
-
-        <div class="ability-card">
-            <span class="ability-symbol">◆</span>
-            <label for="ability-CON">Constitution</label>
-            <input type="text" id="ability-CON" name="CON"
-                   inputmode="numeric" maxlength="2">
-            <div class="ability-modifier" data-for="CON">—</div>
-            <span class="ability-abbr">CON</span>
-        </div>
-
-        <div class="ability-card">
-            <span class="ability-symbol">✧</span>
-            <label for="ability-INT">Intelligence</label>
-            <input type="text" id="ability-INT" name="INT"
-                   inputmode="numeric" maxlength="2">
-            <div class="ability-modifier" data-for="INT">—</div>
-            <span class="ability-abbr">INT</span>
-        </div>
-
-        <div class="ability-card">
-            <span class="ability-symbol">◉</span>
-            <label for="ability-WIS">Wisdom</label>
-            <input type="text" id="ability-WIS" name="WIS"
-                   inputmode="numeric" maxlength="2">
-            <div class="ability-modifier" data-for="WIS">—</div>
-            <span class="ability-abbr">WIS</span>
-        </div>
-
-        <div class="ability-card">
-            <span class="ability-symbol">❖</span>
-            <label for="ability-CHA">Charisma</label>
-            <input type="text" id="ability-CHA" name="CHA"
-                   inputmode="numeric" maxlength="2">
-            <div class="ability-modifier" data-for="CHA">—</div>
-            <span class="ability-abbr">CHA</span>
-        </div>
-
-        <div class="stat_box non_core">
-            <input type="text" name="base_hp">
-            <label>Base HP</label>
-        </div>
-
-        <div class="stat_box non_core">
-            <input type="text" name="real_hp" disabled>
-            <label>Total HP</label>
-        </div>
-
-        <div class="stat_box non_core">
-            <input type="text" name="AC" disabled>
-            <label>AC</label>
-        </div>
-
-        <div class="stat_box non_core">
-            <input type="text" name="INI" disabled>
-            <label>Initiative</label>
-        </div>
-
-    </div>
-  </div>
-      </div>
-
-      <div class="section">
-        Skills:
-        <div id="skills_list" class="skills_list">
-          <div>
-            <button name="Acrobatics" class="skill" data-stage="0"></button>
-            <label for="Acrobatics">Acrobatics</label>
-            <input type="text" id="acrobatics" value="+0">
-          </div>
-          <div>
-            <button name="Animal Handling" class="skill" data-stage="0"></button>
-            <label for="Animal Handling">Animal Handling</label>
-            <input type="text" id="animal_handling" value="+0">
-          </div>
-          <div>
-            <button name="Arcana" class="skill" data-stage="0"></button>
-            <label for="Arcana">Arcana</label>
-            <input type="text" id="arcana" value="+0">
-          </div>
-          <div>
-            <button name="Atheltics" class="skill" data-stage="0"></button>
-            <label for="Athletics">Athletics</label>
-            <input type="text" id="athletics" value="+0">
-          </div>
-          <div>
-            <button name="Deception" class="skill" data-stage="0"></button>
-            <label for="Deception">Deception</label>
-            <input type="text" id="deception" value="+0">
-          </div>
-          <div>
-            <button name="History" class="skill" data-stage="0"></button>
-            <label for="History">History</label>
-            <input type="text" id="history" value="+0">
-          </div>
-          <div>
-            <button name="Insight" class="skill" data-stage="0"></button>
-            <label for="Insight">Insight</label>
-            <input type="text" id="insight" value="+0">
-          </div>
-          <div>
-            <button name="Intimidation" class="skill" data-stage="0"></button>
-            <label for="Intimidation">Intimidation</label>
-            <input type="text" id="intimidation" value="+0">
-          </div>
-          <div>
-            <button name="Investigation" class="skill" data-stage="0"></button>
-            <label for="Investigation">Investigation</label>
-            <input type="text" id="investigation" value="+0">
-          </div>
-          <div>
-            <button name="Medicine" class="skill" data-stage="0"></button>
-            <label for="Medicine">Medicine</label>
-            <input type="text" id="medicine" value="+0">
-          </div>
-          <div>
-            <button name="Nature" class="skill" data-stage="0"></button>
-            <label for="Nature">Nature</label>
-            <input type="text" id="nature" value="+0">
-          </div>
-          <div>
-            <button name="Perception" class="skill" data-stage="0"></button>
-            <label for="Perception">Perception</label>
-            <input type="text" id="perception" value="+0">
-          </div>
-          <div>
-            <button name="Performance" class="skill" data-stage="0"></button>
-            <label for="Performance">Performance</label>
-            <input type="text" id="performance" value="+0">
-          </div>
-          <div>
-            <button name="Persuasion" class="skill" data-stage="0"></button>
-            <label for="Persuasion">Persuasion</label>
-            <input type="text" id="persuasion" value="+0">
-          </div>
-          <div>
-            <button name="Religion" class="skill" data-stage="0"></button>
-            <label for="Religion">Religion</label>
-            <input type="text" id="religion" value="+0">
-          </div>
-          <div>
-            <button name="Sleight of Hand" class="skill" data-stage="0"></button>
-            <label for="Sleight of Hand">Sleight of Hand</label>
-            <input type="text" id="sleight_of_hand" value="+0">
-          </div>
-          <div>
-            <button name="Stealth" class="skill" data-stage="0"></button>
-            <label for="Stealth">Stealth</label>
-            <input type="text" id="stealth" value="+0">
-          </div>
-          <div>
-            <button name="Survival" class="skill" data-stage="0"></button>
-            <label for="Survival">Survival</label>
-            <input type="text" id="survival" value="+0">
-          </div>
-        </div>
-      </div>
-
-      <div class="saves_list" id="saves_list">
-        <div>
-          <button name="str_save" class="skill" data-stage="0"></button>
-          <label for="str_save">STR</label>
-          <input type="text" id="str_save" value="+0">
-        </div>
-        <div>
-          <button name="dex_save" class="skill" data-stage="0"></button>
-          <label for="dex_save">DEX</label>
-          <input type="text" id="dex_save" value="+0">
-        </div>
-        <div>
-          <button name="con_save" class="skill" data-stage="0"></button>
-          <label for="con_save">CON</label>
-          <input type="text" id="con_save" value="+0">
-        </div>
-        <div>
-          <button name="int_save" class="skill" data-stage="0"></button>
-          <label for="int_save">INT</label>
-          <input type="text" id="int_save" value="+0">
-        </div>
-        <div>
-          <button name="wis_save" class="skill" data-stage="0"></button>
-          <label for="wis_save">WIS</label>
-          <input type="text" id="wis_save" value="+0">
-        </div>
-        <div>
-          <button name="cha_save" class="skill" data-stage="0"></button>
-          <label for="cha_save">CHA</label>
-          <input type="text" id="cha_save" value="+0">
-        </div>
-      </div>
-
-      <div class="section">
-        <div>
-          <label for="resistances">Resistances</label>
-          <input type="text" name="resistances">
-        </div>
-        <div>
-          <label for="weaknesses">Weaknesses</label>
-          <input type="text" name="weaknesses">
-        </div>
-        <div>
-          <label for="conditions">Conditions</label>
-          <input type="text" name="conditions">
-        </div>
-      </div>
-
-      <div class="section">
-        <div>
-          <label for="proficiencies">Proficiencies</label>
-          <input type="text" name="proficiencies">
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="tabs">
-          <button class="tab_button" data-type="item">Inventory</button>
-          <button class="tab_button" data-type="feats">Feats</button>
-          <button class="tab_button" data-type="spell">Spells</button>
-
-          <div id="tab_content"></div>
-        </div>
-
-      </div>
-
-      <div class="section">
-        <div>
-          <label for="notes">Notes</label>
-          <input type="text" name="notes">
-        </div>
-      </div>
-
-      <div class="sideboard_right" hidden>
-      </div>
-
-      <div class="entry_model" style="display:none;">
-        <input id="entry_name" placeholder="Name">
-        <textarea id="entry_description" placeholder="Description"></textarea>
-        <select id="entry_type">
-          <option value="item">Item</option>
-          <option value="feat">Feat</option>
-          <option value="spell">Spell</option>
-        </select>
-        <input id="action_cost" type="number" placeholder="Action Cost">
-
-        <button class="save_entry">Save</button>
-        <button class="cancel_entry">Cancel</button>
-      </div>
-
-    </form>
-
-
-    <script src="js/sheet_creator.js"></script>
-  </body>
-</html>
+<div>
+<button class="skill" data-stage="0" name="Animal Handling" type="button"></button>
+<label for="Animal Handling">Animal Handling</label>
+<input id="animal_handling" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Arcana" type="button"></button>
+<label for="Arcana">Arcana</label>
+<input id="arcana" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Atheltics" type="button"></button>
+<label for="Athletics">Athletics</label>
+<input id="athletics" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Deception" type="button"></button>
+<label for="Deception">Deception</label>
+<input id="deception" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="History" type="button"></button>
+<label for="History">History</label>
+<input id="history" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Insight" type="button"></button>
+<label for="Insight">Insight</label>
+<input id="insight" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Intimidation" type="button"></button>
+<label for="Intimidation">Intimidation</label>
+<input id="intimidation" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Investigation" type="button"></button>
+<label for="Investigation">Investigation</label>
+<input id="investigation" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Medicine" type="button"></button>
+<label for="Medicine">Medicine</label>
+<input id="medicine" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Nature" type="button"></button>
+<label for="Nature">Nature</label>
+<input id="nature" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Perception" type="button"></button>
+<label for="Perception">Perception</label>
+<input id="perception" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Performance" type="button"></button>
+<label for="Performance">Performance</label>
+<input id="performance" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Persuasion" type="button"></button>
+<label for="Persuasion">Persuasion</label>
+<input id="persuasion" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Religion" type="button"></button>
+<label for="Religion">Religion</label>
+<input id="religion" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Sleight of Hand" type="button"></button>
+<label for="Sleight of Hand">Sleight of Hand</label>
+<input id="sleight_of_hand" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Stealth" type="button"></button>
+<label for="Stealth">Stealth</label>
+<input id="stealth" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="Survival" type="button"></button>
+<label for="Survival">Survival</label>
+<input id="survival" type="text" value="+0"/>
+</div>
+</div></div>
+ <div class="dashboard-content bonus-panel"><div class="skills-heading"><h2>✦ Saving Throws</h2></div><div class="saves_list" id="saves_list">
+<div>
+<button class="skill" data-stage="0" name="str_save" type="button"></button>
+<label for="str_save">STR</label>
+<input id="str_save" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="dex_save" type="button"></button>
+<label for="dex_save">DEX</label>
+<input id="dex_save" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="con_save" type="button"></button>
+<label for="con_save">CON</label>
+<input id="con_save" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="int_save" type="button"></button>
+<label for="int_save">INT</label>
+<input id="int_save" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="wis_save" type="button"></button>
+<label for="wis_save">WIS</label>
+<input id="wis_save" type="text" value="+0"/>
+</div>
+<div>
+<button class="skill" data-stage="0" name="cha_save" type="button"></button>
+<label for="cha_save">CHA</label>
+<input id="cha_save" type="text" value="+0"/>
+</div>
+</div></div>
+ <div class="dashboard-content details-panel"><div class="skills-heading"><h2>✦ Additional Details</h2></div><div class="additional-details-grid"><div class="detail-field"><label for="f-resistances">Resistances</label><input id="f-resistances" name="resistances" type="text"/></div>
+<div class="detail-field"><label for="f-weaknesses">Weaknesses</label><input id="f-weaknesses" name="weaknesses" type="text"/></div>
+<div class="detail-field"><label for="f-conditions">Conditions</label><input id="f-conditions" name="conditions" type="text"/></div>
+<div class="detail-field"><label for="f-proficiencies">Proficiencies</label><input id="f-proficiencies" name="proficiencies" type="text"/></div></div></div>
+ <div class="dashboard-content entries-panel"><div class="skills-heading"><h2>✦ Inventory, Feats &amp; Spells</h2></div><div class="tabs">
+<button class="tab_button" data-type="item">Inventory</button>
+<button class="tab_button" data-type="feats">Feats</button>
+<button class="tab_button" data-type="spell">Spells</button>
+<div id="tab_content"></div>
+</div><div class="entry_model" style="display:none;">
+<input id="entry_name" placeholder="Name"/>
+<textarea id="entry_description" placeholder="Description"></textarea>
+<select id="entry_type">
+<option value="item">Item</option>
+<option value="feat">Feat</option>
+<option value="spell">Spell</option>
+</select>
+<input id="action_cost" placeholder="Action Cost" type="number"/>
+<button class="save_entry">Save</button>
+<button class="cancel_entry">Cancel</button>
+</div></div>
+ <div class="dashboard-content notes-panel"><div class="skills-heading"><h2>✦ Notes</h2></div><input name="notes" type="text"/></div>
+ <div class="sideboard_right" hidden="">
+</div>
+</form>
+<script src="js/sheet_creator.js"></script>
+</body></html>
