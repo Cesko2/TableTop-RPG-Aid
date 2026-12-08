@@ -14,7 +14,7 @@ function swap_screen() {
 document.addEventListener("DOMContentLoaded", loadSheets);
 
 async function loadSheets() {
-  const sheetList = document.querySelector("#characters");
+  const sheetList = document.querySelector("#character-list");
 
   try {
     const response = await fetch("http://localhost:5000/get_sheets", {

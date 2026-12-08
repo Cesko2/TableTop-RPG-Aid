@@ -56,18 +56,34 @@ function set_sheet(event) {
   */
 }
 
+
 function create_skill(skill) {
-  skill.addEventListener("click", () => {
-    event.preventDefault();
-    let currentStage = parseInt(skill.dataset.stage, 10) || 0;
-    let nextStage = (currentStage + 1) % 3;
-    setSkillStage(skill, nextStage);
-  });
+    skill.type = "button";
+
+    skill.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        let currentStage = parseInt(skill.dataset.stage, 10) || 0;
+        let nextStage = (currentStage + 1) % 3;
+
+        setSkillStage(skill, nextStage);
+    });
 }
 
+
+
 function setSkillStage(skill, stage) {
-  skill.dataset.stage = stage;
+    skill.dataset.stage = stage;
+    skill.setAttribute("aria-pressed", stage > 0 ? "true" : "false");
+
+    const card = skill.closest(".skill-card");
+
+    if (card) {
+        card.classList.toggle("selected", Number(stage) > 0);
+        card.classList.toggle("mastered", Number(stage) === 2);
+    }
 }
+
 
 async function save_sheet() {
   let sheet_name = document.getElementById("name").value;
@@ -399,3 +415,62 @@ window.addEventListener("load", async() => {
   await build_sideboard();
 });
 window.onload = set_sheet;
+
+const skillDetails = {
+    "Acrobatics": ["✦", "Balance and agility"],
+    "Animal Handling": ["♞", "Understanding animals"],
+    "Arcana": ["✧", "Knowledge of magic"],
+    "Atheltics": ["⚔", "Strength and physical power"],
+    "Deception": ["◈", "Trickery and disguises"],
+    "History": ["▤", "Knowledge of the past"],
+    "Insight": ["◉", "Reading people's intentions"],
+    "Intimidation": ["♜", "Influencing through fear"],
+    "Investigation": ["⌕", "Searching for clues"],
+    "Medicine": ["✚", "Treating wounds and illness"],
+    "Nature": ["❀", "Knowledge of the natural world"],
+    "Perception": ["◎", "Noticing hidden details"],
+    "Performance": ["♫", "Music, acting, and entertainment"],
+    "Persuasion": ["❖", "Convincing others"],
+    "Religion": ["✺", "Knowledge of faith and deities"],
+    "Sleight of Hand": ["✥", "Quick and precise hand movements"],
+    "Stealth": ["☾", "Moving without being noticed"],
+    "Survival": ["♧", "Tracking and surviving outdoors"]
+};
+
+document.querySelectorAll("#skills_list > div").forEach((row, index) => {
+    const button = row.querySelector("button.skill");
+    if (!button) return;
+
+    const label = row.querySelector("label");
+    const name = button.name;
+
+    const details = skillDetails[name] || ["✦", "Adventurer ability"];
+
+    row.classList.add("skill-card");
+
+    const icon = document.createElement("span");
+    icon.className = "skill-icon";
+    icon.textContent = details[0];
+    icon.setAttribute("aria-hidden", "true");
+
+    const info = document.createElement("div");
+    info.className = "skill-info";
+
+    const title = document.createElement("strong");
+    title.textContent = label ? label.textContent : name;
+
+    const description = document.createElement("p");
+    description.textContent = details[1];
+
+    info.append(title, description);
+
+    button.setAttribute("aria-label", `Change proficiency for ${title.textContent}`);
+    button.title = `Change ${title.textContent} proficiency`;
+
+    if (label) label.remove();
+
+    row.prepend(icon, info);
+    row.style.setProperty("--float-delay", `${-(index % 5) * 0.65}s`);
+
+    setSkillStage(button, button.dataset.stage || 0);
+});
