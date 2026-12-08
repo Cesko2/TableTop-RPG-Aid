@@ -11,7 +11,7 @@ app.config.update(
     SESSION_COOKIE_SECURE=False,
     SESSION_COOKIE_SAMESITE=None
 )
-CORS(app, origins=["http://localhost:35729"], supports_credentials=True)
+CORS(app, supports_credentials=True)
 
 # Listen for requests from frontend
 @app.route("/login", methods=["POST"])
@@ -101,6 +101,42 @@ def get_sheet_route(sheet_id):
     status = result.pop("status")
 
     return jsonify(result), status
+
+@app.route("/entries/<entry_type>", methods=["GET"])
+def entries_type_route(entry_type):
+    user_id = session.get("user_id")
+
+    rows = get_entries(entry_type, user_id)
+
+    entries = []
+
+    for row in rows:
+        entries.append({
+            "entry_id": row["entry_id"],
+            "name": row["name"],
+            "user_id": row["user_id"],
+            "description": row["description"],
+            "type": row["type"],
+            "action_cost": row["action_cost"]
+        })
+
+    return jsonify({
+        "success": True,
+        "entries": entries
+    }), 200
+
+@app.route("/entries/remove/<entry_id>", methods=["DELETE"])
+def entry_remove_route(entry_id):
+    user_id = session.get("user_id")
+    remove_entry(user_id, entry_id)
+    return jsonify({"success" : True})
+
+@app.route("/entries/add", methods=["POST"])
+def entry_add_route():
+    data = request.get_json(silent=True)
+    user_id = session.get("user_id")
+    route_entry(user_id, data)
+    return jsonify({"success": True})
 
 if __name__ == "__main__":
     app.run(

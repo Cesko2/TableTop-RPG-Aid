@@ -112,3 +112,75 @@ def get_sheet_from_database(user_id, sheet_id):
         return cursor.fetchone()
     finally:
         connection.close()
+
+# If get_entries is called with entry_type = "%", will return all entries regardless of type, but still from only the selected user_id
+def get_entries(entry_type, user_id):
+    connection = get_database_connection()
+
+    try:
+        cursor = connection.execute(
+            """
+            SELECT *
+            FROM entries
+            WHERE user_id = ?
+            AND type LIKE ?
+            ORDER BY name
+            """,
+            (user_id, entry_type)
+        )
+
+        if not cursor:
+            return None
+
+        return cursor.fetchall()
+    finally:
+        connection.close()
+
+def remove_entry(user_id, entry_id):
+    connection = get_database_connection()
+    try:
+        cursor = connection.execute(
+            """
+            DELETE 
+            FROM entries 
+            WHERE user_id = ? 
+            AND entry_id = ?
+            """,
+            (user_id, entry_id)
+        )
+
+        connection.commit()
+    finally:
+        connection.close()
+
+def add_entry(user_id, data):
+    connection = get_database_connection()
+    try:
+        cursor = connection.execute(
+            """
+            INSERT INTO entries (user_id, type, action_cost, name, description)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (user_id, data["type"], data["action_cost"], data["name"], data["description"])
+        )
+
+        connection.commit()
+    finally:
+        connection.close()
+        
+def update_entry(user_id, entry_id, data):
+    connection = get_database_connection()
+
+    try:
+        cursor = connection.execute(
+            """
+            UPDATE entries
+            SET type = ?, action_cost = ?, name = ?, description = ?
+            WHERE id = ? AND user_id = ?
+            """,
+            (data["type"], data["action_cost"], data["name"], data["description"], entry_id, user_id)
+        )
+
+        connection.commit()
+    finally:
+        connection.close()

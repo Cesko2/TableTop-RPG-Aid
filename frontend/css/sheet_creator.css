@@ -1,7 +1,10 @@
 .stat_box {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 input, option, select {
@@ -35,10 +38,16 @@ input:focus {
 }
 
 .dashboard-content .non_core {
-  margin: 10px;
+  margin: 5px;
   border-radius: 20px;
   width: 80px;
   height: 100px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
 }
 
 .non_core input {
@@ -46,17 +55,27 @@ input:focus {
 }
 
 .sheet {
-  display: none;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem;
+}
+
+.top-row {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+}
+
+.bottom-row {
+  display: grid !important;
+  grid-template-columns: 1fr 3fr;
+  gap: 1rem;
 }
 
 .sheet_header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.sheet .d1 {
-  padding: 10px;
 }
 
 .sheet .d2 {
@@ -73,7 +92,7 @@ input:focus {
   width: max-content;
 }
 
-.skill {
+.skill, .save {
   outline: 2px solid #d4b18e;
   border: 3px solid #302923;
   background: #302923;
@@ -84,7 +103,7 @@ input:focus {
   transition: border 0.2s;
 }
 
-.skill[data-stage="1"] {
+.skill[data-stage="1"], .save[data-stage="1"] {
   background-color: #d4b18e;
 }
 
@@ -97,10 +116,10 @@ input:focus {
   background-color: #d4b18e;
 }
 
-.save {
+.save_button {
   position: fixed;
-  bottom: 0;
-  right: 0;
+  bottom: 10px;
+  right: 10px;
   z-index: 2;
 }
 
