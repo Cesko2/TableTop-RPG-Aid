@@ -18,8 +18,11 @@ dnd_sheet = document.getElementById("DnD_sheet");
 let current_sheet;
 save_button = document.getElementById("save");
 skills_list = document.getElementById("skills_list");
+saves_list = document.getElementById("saves_list");
 skills = skills_list.querySelectorAll("button.skill");
 skills.forEach(create_skill);
+saves = saves_list.querySelectorAll("button.skill");
+saves.forEach(create_skill);
 
 const tabs = [
   { label: "Inventory", type: "item" },
