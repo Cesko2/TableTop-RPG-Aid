@@ -257,7 +257,8 @@ function renderEntries(entries) {
     if (sheet_entry_list.includes(`${entry.entry_id}`)) {
       content.insertAdjacentHTML("beforeend", `
        <div class="entry_card" data-id="${entry.entry_id}">
-         ${entry.name}
+        <button class="toggle_description">${entry.name}</button>
+        <div class="description" hidden>${entry.description}</div>
         <button class="remove_from_sheet">X</button>
        </div>
       `);
@@ -277,6 +278,14 @@ document.addEventListener("click", async(e) => {
     refresh_entries();
   }
 });
+
+document.addEventListener("click", async(e) => {
+  if (event.target.classList.contains("toggle_description")) {
+    const entry_div = event.target.closest(".entry_card");
+    const description_div = entry_div.querySelector(".description");
+    description_div.hidden = !description_div.hidden;
+  }
+})
 
 document.addEventListener("click", async(e) => {
   if (!e.target.classList.contains("entry_card")) return;
